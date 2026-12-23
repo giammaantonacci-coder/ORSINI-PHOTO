@@ -4,7 +4,7 @@ const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const notificationEndpoint =
   "https://formsubmit.co/ajax/orsiniphotograph@gmail.com";
 const siteOrigin =
-  "https://riccardo-orsini-photography.giamma-antonacci.chatgpt.site";
+  "https://orsiniphoto.it";
 
 function clean(value: unknown, maxLength: number) {
   return typeof value === "string" ? value.trim().slice(0, maxLength) : "";
