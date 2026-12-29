@@ -3,8 +3,8 @@ import { defineConfig } from "vite";
 import hostingConfig from "./.openai/hosting.json";
 import { sites } from "./build/sites-vite-plugin";
 
-const SITE_CREATOR_PLACEHOLDER_DATABASE_ID =
-  "00000000-0000-4000-8000-000000000000";
+// Database D1 di produzione su Cloudflare (l'ID non è segreto).
+const D1_DATABASE_ID = "8add8bd0-fc1a-4c60-aa84-ece9a09ff4e1";
 
 const { d1, r2 } = hostingConfig;
 
@@ -12,14 +12,15 @@ const { d1, r2 } = hostingConfig;
 const isCodexSeatbeltSandbox = process.env.CODEX_SANDBOX === "seatbelt";
 
 const localBindingConfig = {
+  name: "orsini-photo",
   main: "./worker/index.ts",
   compatibility_flags: ["nodejs_compat"],
   d1_databases: d1
     ? [
         {
           binding: d1,
-          database_name: "site-creator-d1",
-          database_id: SITE_CREATOR_PLACEHOLDER_DATABASE_ID,
+          database_name: "orsini-photo-db",
+          database_id: D1_DATABASE_ID,
         },
       ]
     : [],
